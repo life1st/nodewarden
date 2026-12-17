@@ -43,8 +43,6 @@ async function fixture(ctx: TestContext) {
     CREATE TABLE devices(user_id TEXT, push_token TEXT);
     CREATE TABLE user_revisions(user_id TEXT PRIMARY KEY, revision_date TEXT NOT NULL,
       revision_ms INTEGER NOT NULL DEFAULT 0);
-    CREATE TABLE folders(id TEXT PRIMARY KEY, user_id TEXT, name TEXT,
-      created_at TEXT, updated_at TEXT);
   `);
   // One counter per executed statement/batch: a D1 round trip is a run(), all(),
   // first() or batch() call. Statements handed to batch() are prepared here but
